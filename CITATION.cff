@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this pipeline, please cite it using these metadata."
+title: "pnn_multiplex"
+type: software
+authors:
+  - family-names: Tong
+    given-names: Michelle
+repository-code: "https://github.com/michelletytong/pnn_multiplex"
+license: MIT
+version: "1.0.0"
+# doi: add the Zenodo version DOI here after the first archived release

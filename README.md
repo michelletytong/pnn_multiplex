@@ -319,6 +319,16 @@ The **layer name becomes the region name**; double-click a layer to rename it.
 
 ## Your results
 
+**What a full run produces** (all under `results/`, never committed to git):
+`nuclei/` and `nuclei_curated/` (DAPI masks, raw and curated), `detections/` and the
+curated detection tables, `<MouseID>_master.csv` (the end product, one per mouse) and
+`roi_areas.csv`. Drawn ROIs are in `rois/<image>.geojson`.
+
+**Rough runtime** (Apple Silicon laptop, the 4-image sample set): about twenty minutes
+of detection (steps 2 and 4); the other scripted steps (0, 6, 8) are quick, and steps
+3, 5 and 7 take as long as you spend in their windows. Detection will be slower on
+CPU-only machines. (Only the detection time has been timed; TODO: time the full sample run.)
+
 `results/<MouseID>_master.csv`, one row per cell:
 
 | column | what it is |
@@ -475,6 +485,28 @@ If you added or removed **nuclei**, markers are re-matched to cells when you run
 
 ---
 
+## Reproducibility
+
+- **Exact versions.** `environment/lock-analysis.txt`, `lock-seg.txt` and `lock-cpn.txt`
+  list every installed package of the three environments the results were produced
+  with (macOS arm64, Python 3.11 / 3.11 / 3.8). The shorter `requirements-*.txt` and
+  `*.yml` files are the human-readable versions with loose bounds; use the lock files
+  to reproduce a published result exactly.
+- **Seeds.** `random_seed` in `config.yaml` seeds Python, NumPy and torch at the start
+  of s02 and s04. The PNN detector (s04 `--detector lupori`) runs in a separate
+  process inside the external repo and is not seeded by us.
+- **Hardware.** Cellpose/torch can give slightly different masks on CPU vs Apple MPS vs
+  CUDA, or across library versions, even with a fixed seed. Compare detection counts
+  rather than expecting pixel-identical masks across machines.
+- **Manual steps.** Curation (s03, s05) and ROI drawing (s07) are human decisions.
+  Their saved outputs (`results/nuclei_curated/`, curated detections, `rois/*.geojson`)
+  are the record of what was done; archive them with the results.
+- **External pieces.** The PNN detector is `ciampluca/counting_perineuronal_nets`
+  (use the release tag matching your weights, see `environment/cpn.md`); record the tag
+  you used when you publish.
+
+---
+
 ## Tests
 
 ```bash
@@ -483,8 +515,12 @@ python tests/suite.py
 ```
 
 Builds a throwaway project in a temp directory, runs the pipeline against synthetic
-images, and checks 26 things. It never touches your `data/`, `results/` or `rois/`.
+images, and checks the pipeline logic (27 checks at the time of writing). It never touches your `data/`, `results/` or `rois/`.
 Worth running after you change anything.
+
+The last three checks open napari windows (briefly, no clicking needed), so they need
+a real display: over SSH or in a headless container they will crash with a segfault
+(`QT_QPA_PLATFORM=offscreen` does not help — it has no OpenGL).
 
 ---
 
