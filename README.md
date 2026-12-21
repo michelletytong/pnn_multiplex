@@ -189,8 +189,8 @@ make check
 ```
 
 Reads nothing but filenames. Tells you how files grouped into images, which marker
-each channel became, and what's missing. **Fix problems here**, before spending
-twenty minutes on detection.
+each channel became, and what's missing. **Fix problems here**, before running
+detection.
 
 ### Step 1 — record your mice *(optional)*
 
@@ -323,11 +323,6 @@ The **layer name becomes the region name**; double-click a layer to rename it.
 `nuclei/` and `nuclei_curated/` (DAPI masks, raw and curated), `detections/` and the
 curated detection tables, `<MouseID>_master.csv` (the end product, one per mouse) and
 `roi_areas.csv`. Drawn ROIs are in `rois/<image>.geojson`.
-
-**Rough runtime** (Apple Silicon laptop, the 4-image sample set): about twenty minutes
-of detection (steps 2 and 4); the other scripted steps (0, 6, 8) are quick, and steps
-3, 5 and 7 take as long as you spend in their windows. Detection will be slower on
-CPU-only machines. (Only the detection time has been timed; TODO: time the full sample run.)
 
 `results/<MouseID>_master.csv`, one row per cell:
 
