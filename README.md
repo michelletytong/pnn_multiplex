@@ -482,11 +482,10 @@ If you added or removed **nuclei**, markers are re-matched to cells when you run
 
 ## Reproducibility
 
-- **Exact versions.** `environment/lock-analysis.txt`, `lock-seg.txt` and `lock-cpn.txt`
-  list every installed package of the three environments the results were produced
-  with (macOS arm64, Python 3.11 / 3.11 / 3.8). The shorter `requirements-*.txt` and
-  `*.yml` files are the human-readable versions with loose bounds; use the lock files
-  to reproduce a published result exactly.
+- **Exact versions.** `environment/requirements-analysis.txt`, `requirements-seg.txt`
+  and `requirements-cpn.txt` pin every package of the three environments the results
+  were produced with (macOS arm64, Python 3.11 / 3.11 / 3.8). The `*.yml` files are the
+  shorter, human-readable versions with loose bounds for the main packages.
 - **Seeds.** `random_seed` in `config.yaml` seeds Python, NumPy and torch at the start
   of s02 and s04. The PNN detector (s04 `--detector lupori`) runs in a separate
   process inside the external repo and is not seeded by us.
