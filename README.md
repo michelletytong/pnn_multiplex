@@ -41,6 +41,30 @@ pipeline logic works on your machine.
 
 ## Installing
 
+### Check your computer and install requirements (optional shortcut)
+
+These scripts do steps 1 and 2 below for you. Package versions come from
+`environment/requirements-*.txt`; the scripts do not repeat them.
+
+| | macOS / Linux | Windows (PowerShell) |
+|---|---|---|
+| 1. check (read-only, changes nothing) | `bash scripts/check_requirements.sh` | `powershell -ExecutionPolicy Bypass -File scripts\check_requirements.ps1` |
+| 2. preview the install | `bash scripts/install.sh --dry-run` | `powershell -File scripts\install.ps1 -DryRun` |
+| 3. install (asks first) | `bash scripts/install.sh` | `powershell -File scripts\install.ps1` |
+| 4. check again | `bash scripts/check_requirements.sh` | `powershell -File scripts\check_requirements.ps1` |
+
+Add `--no-pnn` (`-NoPnn` on Windows) to skip the PNN detector, its repo and its weights.
+The check prints PASS / FAIL / MISSING / WARN per item and exits non-zero if anything is
+missing. The install script lists every command before running it, never uses `sudo`,
+and tells you what to do by hand for anything it won't automate (for example installing
+`make` on Linux, or Miniconda without Homebrew or winget).
+
+**Tested:** macOS 14 (Apple Silicon): the check script on a machine with all three
+environments built, and the install script's `--dry-run` plan. The three requirements files
+were rebuilt in fresh environments (analysis, seg: pip install, `pip check`; seg also a
+Cellpose run). **Not tested:** Linux, Intel Macs, Windows (including both `.ps1` scripts), and
+the install script's real (non-dry) run.
+
 ### 1. Get the prerequisites
 
 You need **conda** (Miniconda is enough). Download the installer for your OS from [docs.conda.io/en/latest/miniconda.html](https://docs.conda.io/en/latest/miniconda.html) and run it. Accept the defaults; when it asks whether to initialise conda, say yes. Open a new terminal window after installing so the changes take effect.
