@@ -486,6 +486,14 @@ try:
 except ImportError:
     print("SKIP: napari not importable — GUI construction not checked")
 
+# seeding: the same seed must give the same random draws, and be read from config
+import config as C
+cfg_seed = {"random_seed": 7}
+C.set_seeds(cfg_seed); a = np.random.rand(3)
+C.set_seeds(cfg_seed); b = np.random.rand(3)
+assert np.array_equal(a, b)
+check("set_seeds: same random_seed -> identical numpy draws")
+
 print(f"\n=== ALL {len(ok)} CHECKS PASSED ===")
 shutil.rmtree(TMP, ignore_errors=True)
 print("temp project removed")

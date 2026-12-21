@@ -65,6 +65,7 @@ def segment(dapi):
 
 def main(paths=None):
     cfg = C.load()
+    C.set_seeds(cfg)
     images = C.discover(cfg, paths)
     if not images:
         sys.exit(f"no images found in {cfg['paths']['data']} — expected TIFFs named "

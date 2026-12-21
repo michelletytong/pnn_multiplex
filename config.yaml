@@ -2,7 +2,9 @@
 # Per-cell multi-marker quantification of multiplexed images, anchored on DAPI nuclei.
 # One TIFF per channel; everything downstream reads channel ROLES from here.
 
-pixel_size_um: 0.624         # measured from the TIFF XResolution tag (1.6028 px/µm)
+random_seed: 0               # seeds python/numpy/torch before detection (s02, s04)
+
+pixel_size_um: 0.624        # measured from the TIFF XResolution tag (1.6028 px/µm)
 
 paths:
   # Where you cloned github.com/ciampluca/counting_perineuronal_nets.

@@ -34,6 +34,28 @@ def load(path=None):
     return cfg
 
 
+def set_seeds(cfg):
+    """Seed every random number generator the detectors might touch.
+
+    Cellpose and torch inference are mostly deterministic, but results can still
+    differ across devices (CPU / MPS / CUDA) and library versions, which seeding
+    cannot fix -- see README 'Reproducibility'. The seed comes from config.yaml
+    `random_seed` and is printed so it appears in any saved log.
+    """
+    import random
+    seed = int(cfg.get("random_seed", 0))
+    random.seed(seed)
+    import numpy as np
+    np.random.seed(seed)
+    try:                       # torch is absent from the analysis env
+        import torch
+        torch.manual_seed(seed)
+    except ImportError:
+        pass
+    print(f"  random seed = {seed}")
+    return seed
+
+
 # --------------------------------------------------------------------------
 # filename parsing / image discovery
 # --------------------------------------------------------------------------

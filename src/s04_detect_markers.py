@@ -196,6 +196,7 @@ def main(argv=None):
 
     if args.status:
         return status(cfg, images)
+    C.set_seeds(cfg)
 
     want = args.marker or C.detected_markers(cfg)
     bad = [m for m in want if m not in C.markers(cfg)]
